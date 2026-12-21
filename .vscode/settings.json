@@ -1,0 +1,25 @@
+{
+  // 解释器：优先使用工程内的 .venv
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  // 让 Pylance 认识 src 布局（未安装包时也能跳转）
+  "python.analysis.extraPaths": ["${workspaceFolder}\\src"],
+  // 测试：pytest（相当于在 VS Code 里内嵌一个 CTest 面板）
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+  "python.testing.cwd": "${workspaceFolder}",
+  // 保存时格式化 + 自动整理 import（ruff 扩展提供）
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.ruff": "explicit",
+    "source.organizeImports.ruff": "explicit"
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.tabSize": 4
+  },
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

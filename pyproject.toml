@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optical-lab"
+version = "0.1.0"
+description = "光学实验教学工具：双缝干涉与反射定律（Python 工程骨架）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Yanse" }]
+keywords = ["optics", "physics", "education", "matplotlib"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Education",
+]
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# 只有开发和测试才需要的依赖；安装：pip install -e ".[dev]"
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+# 第 5 步 CNN 才需要。建议从 PyTorch 官方 CPU 源安装，体积小：
+#   pip install "torch==2.15.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+ai = [
+    "torch>=2.6",
+]
+
+[project.scripts]
+# 安装后可直接在终端输入 optical-lab，等价于 python -m optical_lab
+optical-lab = "optical_lab.presentation.cli:main"
+
+# ---------------------------------------------------------------------------
+# 源码布局：src/optical_lab 才是要打包的代码，tests/ 与 docs/ 不进入 wheel
+# ---------------------------------------------------------------------------
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ---------------------------------------------------------------------------
+# 测试（相当于 CTest 的配置）
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+# ---------------------------------------------------------------------------
+# 静态检查与格式化（相当于编译器的 -Wall / clang-format）
+# ---------------------------------------------------------------------------
+[tool.ruff]
+src = ["src", "tests"]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"

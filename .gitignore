@@ -1,0 +1,40 @@
+# ---- Python 运行产物 ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# ---- 打包与分发 ----
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---- 虚拟环境 ----
+.venv/
+venv/
+env/
+
+# ---- 测试 / 检查缓存 ----
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---- 程序输出 ----
+output/
+
+# ---- Visual Studio / VS Code 的个人文件 ----
+.vs/
+*.suo
+*.user
+*.pyproj.user
+*.sln.docstates
+
+# ---- 系统杂项 ----
+.DS_Store
+Thumbs.db
+desktop.ini

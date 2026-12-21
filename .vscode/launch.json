@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "运行 optical-lab（菜单）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optical_lab",
+      "cwd": "${workspaceFolder}",
+      // 程序里用了 input()，必须用集成终端，调试控制台不接受键盘输入
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}\\src"
+      }
+    },
+    {
+      "name": "运行图形界面（反射）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optical_lab",
+      "args": ["--gui"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}\\src"
+      }
+    },
+    {
+      "name": "运行当前文件",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}\\src"
+      }
+    }
+  ]
+}
