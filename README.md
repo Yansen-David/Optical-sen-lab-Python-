@@ -33,6 +33,9 @@ ruff check .
 > PowerShell 提示"禁止运行脚本"时，先执行一次：
 > `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
+> 数据目录：优先读环境变量 `OPTILAB_DATA`，未设置时默认当前用户桌面的
+> `OptiLab_Data`；仓库不包含数据集和模型。下文用 `<DATA_ROOT>` 表示该目录。
+
 ## 目录结构
 
 ```text
@@ -218,7 +221,7 @@ FFT 的自适应去基线已修复两类误判：宽条纹不能被当成背景�
 
 复现：装可选依赖 `pip install -e ".[ai]"`（或从 PyTorch CPU 源装
 `torch==2.15.0+cpu`）后运行 `python tools/run_cnn.py` 与
-`python tools/evaluate_sealed_test.py --model <DATA_ROOT>\audit\cnn\cnn_model.pt`。
+`python tools/evaluate_sealed_test.py --model "<DATA_ROOT>\audit\cnn\cnn_model.pt"`。
 
 ### 条纹分析页（第 6 步 GUI）
 
@@ -247,7 +250,7 @@ FFT 的自适应去基线已修复两类误判：宽条纹不能被当成背景�
 .\.venv\Scripts\python.exe tools\check_step4.py --open
 ```
 
-它会**重新读取** `synthetic/double_slit.npz`、真实 CSV 和 TIF，重新计算指标，
+它会**重新读取** `<DATA_ROOT>\synthetic\double_slit.npz`、真实 CSV 和 TIF，重新计算指标，
 不依赖 `baseline_metrics.json` 里写死的数字；然后生成：
 
 - `<DATA_ROOT>\audit\step4_verification.html`

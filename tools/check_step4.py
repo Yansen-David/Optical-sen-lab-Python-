@@ -21,7 +21,6 @@ import argparse
 import html
 import importlib.util
 import json
-import os
 import sys
 from dataclasses import asdict, dataclass
 from datetime import datetime
@@ -44,9 +43,9 @@ from optical_lab.analysis.baseline import (  # noqa: E402
     evaluate_dataset,
 )
 from optical_lab.analysis.dataset import load_dataset  # noqa: E402
-from optical_lab.analysis.io import read_scan_csv  # noqa: E402
+from optical_lab.analysis.io import default_data_root, read_scan_csv  # noqa: E402
 
-DATA_ROOT = Path(os.environ.get("OPTILAB_DATA", r"<DATA_ROOT>"))
+DATA_ROOT = default_data_root()
 DATASET_PATH = DATA_ROOT / "synthetic" / "double_slit.npz"
 SCANS = DATA_ROOT / "calibrated_scans"
 IMAGE_PATH = DATA_ROOT / "real_images" / "kmphysics" / "double slit.tif"

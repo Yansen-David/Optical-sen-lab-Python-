@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import math
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -41,6 +42,14 @@ class ScanData:
     @property
     def step(self) -> float:
         return float(np.median(np.diff(self.x)))
+
+
+def default_data_root() -> Path:
+    """数据根目录：优先环境变量 ``OPTILAB_DATA``，否则当前用户桌面的 ``OptiLab_Data``。"""
+    override = os.environ.get("OPTILAB_DATA", "").strip()
+    if override:
+        return Path(override).expanduser()
+    return Path.home() / "Desktop" / "OptiLab_Data"
 
 
 def read_scan_csv(
@@ -107,4 +116,4 @@ def _infer_unit(column: str) -> str:
     return ""
 
 
-__all__ = ["ScanData", "read_scan_csv"]
+__all__ = ["ScanData", "default_data_root", "read_scan_csv"]

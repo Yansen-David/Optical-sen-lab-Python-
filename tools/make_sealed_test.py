@@ -17,16 +17,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
 
 from optical_lab.analysis.dataset import SyntheticDataset, load_dataset, save_dataset
+from optical_lab.analysis.io import default_data_root
 from optical_lab.analysis.synthetic import generate_dataset
 
-DEFAULT_DATA_ROOT = Path(os.environ.get("OPTILAB_DATA", r"<DATA_ROOT>"))
+DEFAULT_DATA_ROOT = default_data_root()
 DEFAULT_SEED = 20261124
 DEFAULT_GROUPS = 90
 DEFAULT_PER_GROUP = 10

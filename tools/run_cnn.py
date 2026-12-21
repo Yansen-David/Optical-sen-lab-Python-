@@ -31,9 +31,9 @@ from optical_lab.analysis.cnn import (
     train_cnn,
 )
 from optical_lab.analysis.dataset import load_dataset
+from optical_lab.analysis.io import default_data_root
 
-DEFAULT_DATA_ROOT = Path(r"<DATA_ROOT>")
-DEFAULT_OUT = DEFAULT_DATA_ROOT / "audit" / "cnn"
+DEFAULT_DATA_ROOT = default_data_root()
 
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False

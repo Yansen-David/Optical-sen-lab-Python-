@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from optical_lab.analysis.dataset import SyntheticDataset
+from optical_lab.analysis.io import default_data_root
 from optical_lab.analysis.signal import (
     estimate_spacing_autocorrelation,
     find_peaks,
@@ -245,16 +246,6 @@ def analyze_image(
     return profile, result
 
 
-def _default_data_root() -> Path:
-    """数据目录：优先环境变量 OPTILAB_DATA，否则用桌面的 OptiLab_Data。"""
-    import os
-
-    env = os.environ.get("OPTILAB_DATA", "").strip()
-    if env:
-        return Path(env)
-    return Path.home() / "Desktop" / "OptiLab_Data"
-
-
 def find_checkpoint(data_root: Path | str | None = None) -> Path | None:
     """在数据目录里找训练好的模型；找不到返回 None。
 
@@ -262,7 +253,7 @@ def find_checkpoint(data_root: Path | str | None = None) -> Path | None:
     自动去桌面的 ``OptiLab_Data`` 找，这样 GUI 开箱就能用上 CNN。
     """
     if data_root is None:
-        data_root = _default_data_root()
+        data_root = default_data_root()
     if not data_root:
         return None
     candidate = Path(data_root) / "audit" / "cnn" / "cnn_model.pt"

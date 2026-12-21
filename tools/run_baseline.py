@@ -2,7 +2,10 @@
 
 用法（项目根目录，使用项目 venv）：
 
-    python tools/run_baseline.py --data "<DATA_ROOT>/synthetic/double_slit.npz" --out "<DATA_ROOT>/audit"
+    python tools/run_baseline.py
+
+``--data``、``--out`` 和 ``--scans`` 默认都取数据根目录；数据根目录优先取
+环境变量 ``OPTILAB_DATA``，未设置时为当前用户桌面的 ``OptiLab_Data``。
 
 输出：
 
@@ -29,23 +32,23 @@ from PIL import Image
 
 from optical_lab.analysis.baseline import METHOD_NAMES, estimate_spacing, evaluate_dataset
 from optical_lab.analysis.dataset import load_dataset
-from optical_lab.analysis.io import read_scan_csv
+from optical_lab.analysis.io import default_data_root, read_scan_csv
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="传统基线验收报告")
-    parser.add_argument("--data", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument(
-        "--scans",
-        type=Path,
-        default=Path("<DATA_ROOT>/calibrated_scans"),
-    )
+    parser.add_argument("--data", type=Path, default=None)
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--scans", type=Path, default=None)
     parser.add_argument("--image", type=Path, default=None)
     args = parser.parse_args(argv)
 
-    args.out.mkdir(parents=True, exist_ok=True)
-    dataset = load_dataset(args.data)
+    data_root = default_data_root()
+    data_path = args.data or (data_root / "synthetic" / "double_slit.npz")
+    out_dir = args.out or (data_root / "audit")
+    scans_dir = args.scans or (data_root / "calibrated_scans")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dataset = load_dataset(data_path)
     reports = evaluate_dataset(dataset, split="test")
 
     test = dataset.subset("test")
@@ -57,12 +60,12 @@ def main(argv: list[str] | None = None) -> int:
             values.append(result.spacing if result.valid else np.nan)
         predictions[method] = np.asarray(values, dtype=float)
 
-    _write_predictions(args.out / "baseline_predictions.csv", test, predictions)
-    _plot_metrics(args.out / "baseline_metrics.png", reports)
-    _plot_scatter(args.out / "baseline_scatter.png", test.fringe_spacing_m, predictions)
-    _plot_examples(args.out / "synthetic_examples.png", dataset)
+    _write_predictions(out_dir / "baseline_predictions.csv", test, predictions)
+    _plot_metrics(out_dir / "baseline_metrics.png", reports)
+    _plot_scatter(out_dir / "baseline_scatter.png", test.fringe_spacing_m, predictions)
+    _plot_examples(out_dir / "synthetic_examples.png", dataset)
 
-    external = _external_scans(args.scans)
+    external = _external_scans(scans_dir)
     image_result = _image_audit(args.image) if args.image is not None else None
     summary = {
         "dataset": dataset.summary(),
@@ -70,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
         "external_scans": external,
         "image": image_result,
     }
-    (args.out / "baseline_metrics.json").write_text(
+    (out_dir / "baseline_metrics.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )

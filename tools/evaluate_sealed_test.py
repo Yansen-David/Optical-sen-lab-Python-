@@ -8,7 +8,10 @@
 
 用法（项目根目录、项目 venv）：
 
-    python tools/evaluate_sealed_test.py --model audit/cnn/cnn_model.pt
+    python tools/evaluate_sealed_test.py --model "<DATA_ROOT>/audit/cnn/cnn_model.pt"
+
+``<DATA_ROOT>`` 优先取环境变量 ``OPTILAB_DATA``，否则为当前用户桌面的
+``OptiLab_Data``。
 """
 
 from __future__ import annotations
@@ -22,9 +25,9 @@ from pathlib import Path
 from optical_lab.analysis.baseline import evaluate_dataset
 from optical_lab.analysis.cnn import load_checkpoint, report
 from optical_lab.analysis.dataset import load_dataset
+from optical_lab.analysis.io import default_data_root
 
-DEFAULT_DATA_ROOT = Path(r"<DATA_ROOT>")
-DEFAULT_OUT = DEFAULT_DATA_ROOT / "audit" / "sealed"
+DEFAULT_DATA_ROOT = default_data_root()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -35,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     data_root: Path = args.data_root
-    out_dir = args.out or DEFAULT_OUT
+    out_dir = args.out or (data_root / "audit" / "sealed")
     npz = data_root / "synthetic" / "sealed_test.npz"
     lock_path = data_root / "synthetic" / "sealed_test.lock.json"
     result_path = out_dir / "sealed_test_results.json"

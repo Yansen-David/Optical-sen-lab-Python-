@@ -75,7 +75,7 @@
 ## 4. 本工程的常用命令（PowerShell）
 
 ```powershell
-cd "C:\path\to\optical_lab"
+cd "C:\path\to\optical_lab"   # 换成你 clone 下来的项目根目录
 
 # 1) 建虚拟环境（≈ 为工程单独准备一套 toolchain）
 python -m venv .venv
